@@ -74,4 +74,18 @@ public class MentalHealthAssessment {
         }
         return false;
     }
+    @Override
+  public String toString() {
+    String maskedStudentId = (student != null && student.getStudentId() != null)
+            ? "****" + student.getStudentId().substring(Math.max(0, student.getStudentId().length() - 2))
+            : "N/A";
+
+    return "MentalHealthAssessment {" +
+            "assessmentId='" + assessmentId + '\'' +
+            ", type='" + type + '\'' +
+            ", score=" + String.format("%02d", score) +   // formatted score (2 digits)
+            ", timestamp=" + timestamp +
+            ", studentId='" + maskedStudentId + '\'' +
+            '}';
+  }
 }
